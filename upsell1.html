@@ -174,11 +174,14 @@
           </ul>
 
           <div class="flex flex-col items-center lg:items-start gap-3">
-            <a href="" data-buy="oto" class="cta-btn w-full sm:w-auto px-8 py-4 text-xl sm:text-2xl tracking-wide"><span>YES! ADD CHRISTMAS EDITION &ndash; $17</span><span aria-hidden="true">&rarr;</span></a>
+            <a href="https://launchpadjv.com/product/checkout/7302?page=6206&amp;offer=719&amp;offerProduct=8463" data-action="buy" class="cta-btn w-full sm:w-auto px-8 py-4 text-xl sm:text-2xl tracking-wide">
+              <span>YES! ADD CHRISTMAS EDITION – $17</span>
+              <span>→</span>
+            </a>
             <p class="text-xs sm:text-sm font-bold text-ink/65">
               One-time payment. Instant digital download added to your order.
             </p>
-            <a href="" data-skip="oto" class="skip-btn mt-1">
+            <a href="https://papertoyworld.promptkingdom.net/thank-you.html" data-action="skip" class="skip-btn mt-1">
               <span>No thanks, skip this upgrade and go to my download</span>
               <span>→</span>
             </a>
@@ -278,7 +281,7 @@
             <ul class="space-y-3 text-sm sm:text-base font-bold text-ink/90">
               <li class="flex items-start gap-2.5">
                 <span class="text-pine text-lg leading-none">✔</span>
-                <span>100% original characters—no licensed brands or third-party characters included</span>
+                <span>100% original characters—zero trademark or copyright issues</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-pine text-lg leading-none">✔</span>
@@ -303,10 +306,12 @@
               100+ Printable 3D Christmas Paper Toys • Instant Download
             </p>
 
-            <a href="" data-buy="oto" class="cta-btn w-full px-6 py-4 text-lg sm:text-xl mb-3"><span>YES! ADD TO MY ORDER &ndash; $17</span><span aria-hidden="true">&rarr;</span></a>
+            <a href="https://launchpadjv.com/product/checkout/7302?page=6206&amp;offer=719&amp;offerProduct=8463" data-action="buy" class="cta-btn w-full px-6 py-4 text-lg sm:text-xl mb-3">
+              <span>YES! ADD TO MY ORDER – $17</span>
+              <span>→</span>
+            </a>
 
-
-            <a href="" data-skip="oto" class="skip-btn w-full">
+            <a href="https://papertoyworld.promptkingdom.net/thank-you.html" data-action="skip" class="skip-btn w-full">
               <span>No thanks, skip this offer →</span>
             </a>
 
@@ -320,10 +325,12 @@
   </section>
 
   <!-- STICKY MOBILE BAR (BUY + SKIP) -->
-  <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t-2 border-ink/10 px-2 py-1.5 md:hidden shadow-lg">
-    <div class="flex items-center justify-center gap-2 max-w-md mx-auto">
-      <a href="" data-buy="oto" class="cta-btn flex-1 text-base px-4 py-3 min-h-[48px]"><span>Add Christmas Pack &ndash; $17</span></a>
-      <a href="" data-skip="oto" class="skip-btn px-3 py-2 text-xs min-h-[48px] shrink-0">
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t-2 border-ink/10 p-3 md:hidden shadow-lg">
+    <div class="flex items-center gap-2 max-w-md mx-auto">
+      <a href="https://launchpadjv.com/product/checkout/7302?page=6206&amp;offer=719&amp;offerProduct=8463" data-action="buy" class="cta-btn flex-1 text-base px-4 py-3 min-h-[48px]">
+        <span>Add Christmas Pack – $17</span>
+      </a>
+      <a href="https://papertoyworld.promptkingdom.net/thank-you.html" data-action="skip" class="skip-btn px-3 py-2 text-xs min-h-[48px] shrink-0">
         <span>Skip →</span>
       </a>
     </div>
@@ -350,25 +357,10 @@
       <span class="mx-2">•</span>
       <a href="https://www.promptkingdom.net/" target="_blank" rel="noopener noreferrer" class="underline hover:text-ink">PromptKingdom</a>
     </p>
-    <p class="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
-      <a href="terms.html" class="underline hover:text-ink">Terms</a>
-      <a href="privacy.html" class="underline hover:text-ink">Privacy</a>
-      <a href="support.html" class="underline hover:text-ink">Support</a>
-      <a href="disclaimer.html" class="underline hover:text-ink">Disclaimers</a>
-      <a href="terms.html#refunds" class="underline hover:text-ink">Refund Policy</a>
-    </p>
-    <p>© 2026 PAPER TOY WORLD by PromptKingdom. All characters are original designs.</p>
+    <p>© 2026 PAPER TOY WORLD by PromptKing (Ayoub Kadi). All characters are original designs.</p>
   </footer>
 
   <script>
-    // ---------------------------------------------------------------------
-    // LAUNCHPADJV LINKS - not set yet
-    // Buy buttons and skip links stay empty until the LaunchPadJV URLs are added.
-    // Add each URL where you see href="" on a data-buy / data-skip link.
-    // ---------------------------------------------------------------------
-    const OTO_BUY_LINK = '';
-    const OTO_SKIP_LINK = '';
-
     (function () {
       const toast = document.getElementById('previewToast');
       const toastTitle = document.getElementById('toastTitle');
@@ -388,16 +380,26 @@
         toast.classList.add('hidden');
       });
 
-      document.querySelectorAll('a[data-buy], a[data-skip]').forEach((el) => {
+      document.querySelectorAll('a[data-action]').forEach((el) => {
         el.addEventListener('click', (e) => {
-          if (!el.getAttribute('href')) {
+          const href = el.getAttribute('href') || '';
+          if (href.startsWith('#')) {
             e.preventDefault();
-            showToast('Link coming soon', 'This button will be connected to the LaunchPadJV checkout as soon as the URL is added.');
+            if (el.dataset.action === 'buy') {
+              showToast(
+                'WarriorPlus OTO1 Buy Link',
+                'Replace [WARRIORPLUS OTO1 BUY LINK] in the HTML with your WarriorPlus OTO1 buy button URL.'
+              );
+            } else {
+              showToast(
+                'WarriorPlus Skip / No Thanks Link',
+                'Replace [WARRIORPLUS NO THANKS / SKIP LINK] in the HTML with your WarriorPlus No Thanks URL.'
+              );
+            }
           }
         });
       });
     })();
   </script>
-
 </body>
 </html>

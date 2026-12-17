@@ -125,7 +125,7 @@
         Everything is included in one single download:
       </p>
       <ul class="text-sm sm:text-base font-bold text-ink/85 space-y-2 max-w-lg mx-auto text-left bg-cream rounded-2xl p-5 mb-7">
-        <li>✓ <strong>200+ Printable 3D Paper Toys</strong> (20 themes, US Letter &amp; A4)</li>
+        <li>✓ <strong>200+ Printable 3D Paper Toys</strong> (10 collections, US Letter &amp; A4)</li>
         <li>✓ <strong>Bonus 1:</strong> Color Your Own Paper Toys (25 B&amp;W templates)</li>
         <li>✓ <strong>Bonus 2:</strong> My Little Paper Town (buildings, roads &amp; scenery)</li>
         <li>✓ <strong>Bonus 3:</strong> Beginner-Friendly Assembly Guide</li>
@@ -160,7 +160,7 @@
           <div class="font-display text-4xl font-extrabold text-pine leading-none mb-1">$17</div>
           <p class="text-xs font-bold text-ink/60 mb-3">One-Time Add-On</p>
           <a
-            href="upsell1.html"
+            href="https://launchpadjv.com/product/checkout/7302?page=6206&amp;offer=719&amp;offerProduct=8463"
             data-dl="Christmas Edition $17 Add-On"
             class="dl-btn bg-pine text-white px-6 py-3 text-base w-full shadow-[0_4px_0_0_#124534]"
           >
@@ -198,6 +198,17 @@
 
   </main>
 
+  <!-- PREVIEW TOAST -->
+  <div id="dlToast" class="hidden fixed top-5 right-5 z-50 max-w-sm bg-ink text-white px-5 py-4 rounded-2xl shadow-xl border-2 border-sunny">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p id="toastTitle" class="font-display font-bold text-sunny text-base"></p>
+        <p id="toastBody" class="text-xs text-cream/90 mt-1 leading-relaxed"></p>
+      </div>
+      <button id="closeToast" type="button" class="text-cream/70 hover:text-white font-bold text-lg leading-none">×</button>
+    </div>
+  </div>
+
   <!-- FOOTER & BILLING NOTICE -->
   <footer class="py-8 px-4 text-center text-xs sm:text-sm font-bold text-ink/65 border-t border-ink/10 bg-white/60">
     <p class="mb-2">
@@ -205,15 +216,33 @@
       <span class="mx-2">•</span>
       <a href="https://www.promptkingdom.net/" target="_blank" rel="noopener noreferrer" class="underline hover:text-ink">PromptKingdom</a>
     </p>
-    <p class="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
-      <a href="terms.html" class="underline hover:text-ink">Terms</a>
-      <a href="privacy.html" class="underline hover:text-ink">Privacy</a>
-      <a href="support.html" class="underline hover:text-ink">Support</a>
-      <a href="disclaimer.html" class="underline hover:text-ink">Disclaimers</a>
-      <a href="terms.html#refunds" class="underline hover:text-ink">Refund Policy</a>
-    </p>
     <p>© 2026 PAPER TOY WORLD by PromptKing (Ayoub Kadi). All rights reserved.</p>
   </footer>
 
+  <script>
+    (function () {
+      const toast = document.getElementById('dlToast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastBody = document.getElementById('toastBody');
+      const closeToast = document.getElementById('closeToast');
+      let timer = null;
+
+      closeToast.addEventListener('click', () => toast.classList.add('hidden'));
+
+      document.querySelectorAll('a[data-dl]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          const href = el.getAttribute('href') || '';
+          if (href.startsWith('#')) {
+            e.preventDefault();
+            toastTitle.textContent = el.dataset.dl;
+            toastBody.textContent = 'Replace ' + href + ' in thank-you.html with your Google Drive or file download URL before deploying.';
+            toast.classList.remove('hidden');
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(() => toast.classList.add('hidden'), 5000);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
